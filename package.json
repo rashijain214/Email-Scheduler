@@ -1,0 +1,15 @@
+{
+  "name": "reachinbox-scheduler",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "test": "npm run test -w backend",
+    "e2e:smoke": "tsx scripts/e2e-smoke.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
